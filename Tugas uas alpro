@@ -1,0 +1,83 @@
+import sys
+
+# Definisi Struktur Node
+class Node:
+    def __init__(self, key):
+        self.left = None
+        self.right = None
+        self.val = key
+
+# Fungsi untuk Menambah Data ke BST
+def insert(root, key):
+    if root is None:
+        return Node(key)
+    else:
+        if key < root.val:
+            root.left = insert(root.left, key)
+        else:
+            root.right = insert(root.right, key)
+    return root
+
+# Fungsi-fungsi Traversal
+def printInorder(root):
+    if root:
+        printInorder(root.left)
+        print(f"[{root.val}]", end=" ")
+        printInorder(root.right)
+
+def printPreorder(root):
+    if root:
+        print(f"[{root.val}]", end=" ")
+        printPreorder(root.left)
+        printPreorder(root.right)
+
+def printPostorder(root):
+    if root:
+        printPostorder(root.left)
+        printPostorder(root.right)
+        print(f"[{root.val}]", end=" ")
+
+# Program Utama Interaktif
+def main():
+    tree = None
+    print("=== TUGAS KELOMPOK: IMPLEMENTASI BST & TRAVERSAL ===")
+    
+    while True:
+        print("\nMENU UTAMA:")
+        print("1. Tambah Angka ke Tree")
+        print("2. Tampilkan Hasil Traversal (InOrder, PreOrder, PostOrder)")
+        print("3. Keluar")
+        
+        pilihan = input("Pilih menu (1/2/3): ")
+        
+        if pilihan == '1':
+            try:
+                nilai = int(input("Masukkan angka yang ingin ditambah: "))
+                tree = insert(tree, nilai)
+                print(f"Angka {nilai} berhasil dimasukkan.")
+            except ValueError:
+                print("Error: Masukkan angka yang valid!")
+                
+        elif pilihan == '2':
+            if tree is None:
+                print("Tree masih kosong! Masukkan data terlebih dahulu.")
+            else:
+                print("\n--- HASIL TRAVERSAL ---")
+                print("InOrder   (Kiri-Akar-Kanan) : ", end="")
+                printInorder(tree)
+                
+                print("\nPreOrder  (Akar-Kiri-Kanan) : ", end="")
+                printPreorder(tree)
+                
+                print("\nPostOrder (Kiri-Kanan-Akar) : ", end="")
+                printPostorder(tree)
+                print("\n-----------------------")
+                
+        elif pilihan == '3':
+            print("Terima kasih! Program selesai.")
+            break
+        else:
+            print("Pilihan tidak tersedia.")
+
+if __name__ == "__main__":
+    main()
